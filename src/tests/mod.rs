@@ -1,1 +1,2 @@
-// Test modules added in later milestones.
+#[cfg(test)]
+mod signals_tests;

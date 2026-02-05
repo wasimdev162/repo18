@@ -181,6 +181,43 @@ impl Config {
     pub fn replay_path(&self) -> Option<&Path> {
         self.replay_file.as_deref()
     }
+
+    pub fn default_for_tests() -> Self {
+        let symbol = "USDC/USDT".to_string();
+        let instrument = Instrument::Spot;
+        Self {
+            api_key: String::new(),
+            api_secret: String::new(),
+            testnet: true,
+            rest_url: "https://api-testnet.bybit.com".to_string(),
+            ws_public_url: "wss://stream-testnet.bybit.com/v5/public".to_string(),
+            ws_private_url: "wss://stream-testnet.bybit.com/v5/private".to_string(),
+            mode: Mode::Replay,
+            instrument,
+            symbol: symbol.clone(),
+            symbol_exchange: map_symbol(instrument, &symbol),
+            run_seconds: 1,
+            snapshot_interval_ms: 250,
+            decision_interval_ms: 200,
+            metrics_interval_ms: 250,
+            report: false,
+            replay_file: None,
+            book_depth: 5,
+            log_dir: PathBuf::from("./logs"),
+            cancel_on_exit: true,
+            max_order_qty: None,
+            max_notional: None,
+            obi_levels: 5,
+            tfi_window_ms: 3_000,
+            vol_window_ms: 5_000,
+            stuffing_window_ms: 1_000,
+            iceberg_size_threshold: 1_000.0,
+            iceberg_min_updates: 5,
+            decision_spread_bps_max: 5.0,
+            decision_tfi_toxic: 0.6,
+            decision_stale_ms: 2_000,
+        }
+    }
 }
 
 fn env_string(key: &str, default: &str) -> String {
