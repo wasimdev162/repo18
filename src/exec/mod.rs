@@ -218,6 +218,16 @@ impl ExecutionEngine {
         Ok(fills)
     }
 
+    pub async fn get_open_order(&self) -> Option<OrderState> {
+        let state = self.state.lock().await;
+        state
+            .orders
+            .values()
+            .filter(|order| matches!(order.status, OrderStatus::New | OrderStatus::Open | OrderStatus::PartiallyFilled))
+            .max_by_key(|order| order.updated_ts)
+            .cloned()
+    }
+
     pub async fn cancel_all(&self) -> anyhow::Result<()> {
         self.exchange.cancel_all(&self.symbol).await?;
         tracing::info!(
